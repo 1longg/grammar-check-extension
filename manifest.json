@@ -1,0 +1,37 @@
+{
+  "manifest_version": 3,
+  "name": "Grammar Check (thử nghiệm)",
+  "version": "0.3.0",
+  "description": "Gạch chân lỗi chính tả và ngữ pháp tiếng Anh trong ô nhập liệu, dùng LanguageTool.",
+  "action": {
+    "default_title": "Grammar Check",
+    "default_popup": "popup.html"
+  },
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "<all_urls>"
+      ],
+      "js": [
+        "text-map.js",
+        "content.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ],
+  "permissions": [
+    "storage",
+    "activeTab"
+  ],
+  "host_permissions": [
+    "https://api.languagetool.org/*"
+  ],
+  "optional_host_permissions": [
+    "http://*/*",
+    "https://*/*"
+  ]
+}

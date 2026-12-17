@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Grammar Check test page</title>
+  <style>
+    body { font: 16px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; max-width: 640px; margin: 40px auto; padding: 0 16px; color: #222; }
+    label { display: block; font-weight: 600; margin: 24px 0 6px; }
+    textarea, input, [contenteditable] { width: 100%; box-sizing: border-box; font: inherit; padding: 10px 12px; border: 1px solid #c8c8d0; border-radius: 8px; }
+    textarea { height: 140px; resize: vertical; }
+    [contenteditable] { min-height: 80px; }
+    [contenteditable] p { margin: 0 0 8px; }
+    textarea.one { height: 32px; padding: 4px 12px; resize: none; overflow: hidden; }
+    small { color: #777; }
+  </style>
+</head>
+<body>
+  <h1>Grammar Check test page</h1>
+
+  <label for="ta">Textarea</label>
+  <textarea id="ta">This are a test sentense with some error. I has went to the store yesterday and buyed three apple.</textarea>
+
+  <label for="in">Input</label>
+  <input id="in" type="text" value="She dont like teh new design">
+
+  <label>Contenteditable <small>(paragraphs, bold, a link, a word split across tags)</small></label>
+  <div contenteditable="true"><p>Their is a <b>problem</b> with this para<b>graf</b>.</p><p>I has went to <a href="#">teh store</a> yesterday<br>and buyed three apple.</p></div>
+
+  <label for="off">Textarea with spellcheck="false" <small>(checked too: sites set this only to hide Chrome's squiggles)</small></label>
+  <textarea id="off" spellcheck="false">This sentense is checked anyway.</textarea>
+
+  <label for="one">One-line textarea, 32px tall, spellcheck="false" <small>(like Google Translate)</small></label>
+  <textarea id="one" class="one" rows="1" spellcheck="false">i are person</textarea>
+</body>
+</html>

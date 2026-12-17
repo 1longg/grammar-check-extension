@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Grammar Check</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <header>
+    <h1>Grammar Check</h1>
+    <label class="switch" title="Check text everywhere">
+      <input type="checkbox" id="enabled" role="switch" aria-label="Check text everywhere">
+      <span></span>
+    </label>
+  </header>
+
+  <section class="site">
+    <div class="site-text">
+      <div class="host" id="host">this page</div>
+      <div class="status" id="site-status"></div>
+    </div>
+    <label class="switch" title="Check text on this site">
+      <input type="checkbox" id="site" role="switch" aria-label="Check text on this site">
+      <span></span>
+    </label>
+  </section>
+
+  <section class="settings">
+    <div class="field">
+      <label for="language">Language</label>
+      <select id="language"></select>
+    </div>
+
+    <div class="field">
+      <span class="label">Server</span>
+      <div class="seg" role="radiogroup" aria-label="Server">
+        <button type="button" role="radio" id="srv-public">LanguageTool</button>
+        <button type="button" role="radio" id="srv-custom">My server</button>
+      </div>
+    </div>
+    <form class="custom" id="custom" hidden>
+      <input id="endpoint" type="text" placeholder="http://localhost:8010" spellcheck="false" autocomplete="off">
+      <button type="submit" class="save">Save</button>
+    </form>
+    <p class="note" id="server-status" hidden></p>
+  </section>
+
+  <section class="dict">
+    <div class="dict-head">
+      <span class="label">Dictionary</span>
+      <span class="count" id="dict-count"></span>
+    </div>
+    <div class="chips" id="dict"></div>
+  </section>
+
+  <footer>
+    Checks by <a href="https://languagetool.org" target="_blank" rel="noopener">LanguageTool</a>
+  </footer>
+
+  <script type="module" src="popup.js"></script>
+</body>
+</html>
